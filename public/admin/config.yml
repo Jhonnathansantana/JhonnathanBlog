@@ -1,9 +1,9 @@
 backend:
   name: git-gateway
   branch: main
-  # Actualizar cuando el repositorio esté creado en GitHub
-  # repo: usuario/nuevo-repo
+  repo: Jhonnathansantana/JhonnathanBlog
 
+site_domain: site-jhonnathan.netlify.app
 # site_url y logo_url se actualizarán cuando exista dominio real
 # site_url: https://tu-sitio.netlify.app
 # logo_url: https://tu-sitio.netlify.app/logo.svg
