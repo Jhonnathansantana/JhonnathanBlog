@@ -16,7 +16,7 @@ const posts = defineCollection({
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
-      ogImage: image().or(z.string()).optional(),
+      ogImage: z.string().optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
@@ -34,4 +34,30 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, pages };
+const projects = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/projects" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    tags: z.array(z.string()).default(["others"]),
+    link: z.string().optional(),
+    pubDatetime: z.date(),
+    draft: z.boolean().optional(),
+    ogImage: z.string().optional(),
+  }),
+});
+
+const teaching = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/teaching" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    institution: z.string(),
+    tags: z.array(z.string()).default(["others"]),
+    pubDatetime: z.date(),
+    draft: z.boolean().optional(),
+    ogImage: z.string().optional(),
+  }),
+});
+
+export const collections = { posts, pages, projects, teaching };

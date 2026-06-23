@@ -1,0 +1,63 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import PostLayout from "@/layouts/PostLayout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Datetime from "@/components/Datetime.astro";
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const courses = await getCollection("teaching");
+  return courses.map((course) => {
+    const slug = course.id.replace(/\.(md|mdx)$/, "");
+    return {
+      params: { slug },
+      props: { course },
+    };
+  });
+}
+
+type Props = {
+  course: CollectionEntry<"teaching">;
+};
+
+const { course } = Astro.props;
+
+const { title, description, ogImage, pubDatetime, institution } = course.data;
+
+const { Content } = await render(course);
+---
+
+<PostLayout
+  title={`${title} | ${config.site.title}`}
+  description={description}
+  ogImage={ogImage}
+  pubDatetime={pubDatetime}
+>
+  <Header />
+
+  <main
+    id="main-content"
+    class="app-layout"
+    data-pagefind-body
+  >
+    <h1 class="text-accent inline-block text-2xl font-bold sm:text-3xl">
+      {title}
+    </h1>
+
+    <div class="my-2 flex items-center gap-2">
+      <Datetime pubDatetime={pubDatetime} size="lg" />
+      <span class="text-muted-foreground text-sm">— {institution}</span>
+    </div>
+
+    <article
+      id="article"
+      class="mt-8 w-full app-prose max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
+    >
+      <Content />
+    </article>
+
+    <hr class="my-8 border-dashed" />
+  </main>
+  <Footer />
+</PostLayout>

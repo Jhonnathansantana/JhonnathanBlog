@@ -8,6 +8,10 @@ export default {
     about: "About",
     archives: "Archives",
     search: "Search",
+    services: "Services",
+    teaching: "Teaching",
+    projects: "Projects",
+    cv: "CV",
   },
   post: {
     publishedAt: "Published at",
@@ -52,6 +56,15 @@ export default {
 
     searchTitle: "Search",
     searchDesc: "Search any article ...",
+
+    projectsTitle: "Projects",
+    projectsDesc: "Projects I've worked on.",
+
+    teachingTitle: "Teaching",
+    teachingDesc: "Courses and workshops I've taught.",
+
+    servicesTitle: "Services",
+    servicesDesc: "Professional services I offer.",
   },
   a11y: {
     skipToContent: "Skip to content",

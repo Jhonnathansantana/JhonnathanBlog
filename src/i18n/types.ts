@@ -6,6 +6,10 @@ export interface UIStrings {
     about: string;
     archives: string;
     search: string;
+    services: string;
+    teaching: string;
+    projects: string;
+    cv: string;
   };
   post: {
     publishedAt: string;
@@ -50,6 +54,15 @@ export interface UIStrings {
 
     searchTitle: string;
     searchDesc: string;
+
+    projectsTitle: string;
+    projectsDesc: string;
+
+    teachingTitle: string;
+    teachingDesc: string;
+
+    servicesTitle: string;
+    servicesDesc: string;
   };
   a11y: {
     skipToContent: string;

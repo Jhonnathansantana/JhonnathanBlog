@@ -1,0 +1,55 @@
+---
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Datetime from "@/components/Datetime.astro";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+const courses = await getCollection("teaching", ({ data }) => !data.draft);
+const sorted = courses.sort(
+  (a, b) =>
+    Math.floor(new Date(b.data.pubDatetime).getTime() / 1000) -
+    Math.floor(new Date(a.data.pubDatetime).getTime() / 1000)
+);
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+
+function getSlug(id: string): string {
+  return id.replace(/\.(md|mdx)$/, "");
+}
+---
+
+<Layout title={`${t.pages.teachingTitle} | ${config.site.title}`}>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={t.pages.teachingTitle} pageDesc={t.pages.teachingDesc}>
+    <ul>
+      {sorted.map((course) => {
+        const slug = getSlug(course.id);
+        return (
+          <li class="my-6">
+            <a
+              href={getRelativeLocaleUrl(locale, `teaching/${slug}`)}
+              class="text-accent inline-block text-lg font-medium decoration-dashed underline-offset-4 hover:underline focus-visible:no-underline focus-visible:underline-offset-0"
+            >
+              <h2 class="text-lg font-medium">{course.data.title}</h2>
+            </a>
+            <Datetime pubDatetime={course.data.pubDatetime} />
+            <p class="text-muted-foreground text-sm">{course.data.institution}</p>
+            <p>{course.data.description}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </Main>
+
+  <Footer />
+</Layout>

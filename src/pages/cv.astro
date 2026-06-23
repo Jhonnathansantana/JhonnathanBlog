@@ -1,0 +1,33 @@
+---
+import { getEntry, render } from "astro:content";
+import PostLayout from "@/layouts/PostLayout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const cv = await getEntry("pages", "cv");
+
+if (!cv) {
+  throw new Error(
+    "Missing content entry: `cv.md` in `src/content/pages/`"
+  );
+}
+
+const { Content } = await render(cv);
+const { title, description } = cv.data;
+---
+
+<PostLayout title={`${title} | ${config.site.title}`} description={description}>
+  <Header />
+
+  <main id="main-content" class="app-layout" data-pagefind-body>
+    <article
+      id="article"
+      class="mt-8 w-full app-prose max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
+    >
+      <Content />
+    </article>
+  </main>
+
+  <Footer />
+</PostLayout>

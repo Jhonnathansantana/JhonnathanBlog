@@ -1,0 +1,43 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+import servicesData from "@/content/services.json";
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+---
+
+<Layout title={`${t.pages.servicesTitle} | ${config.site.title}`}>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={t.pages.servicesTitle} pageDesc={t.pages.servicesDesc}>
+    <div class="grid gap-6 sm:grid-cols-2">
+      {servicesData.map((service) => (
+        <div class="border-border rounded-lg border p-6">
+          <h2 class="text-accent mb-2 text-xl font-semibold">
+            {service.title}
+          </h2>
+          <p class="text-muted-foreground mb-4">{service.description}</p>
+          {service.tags && service.tags.length > 0 && (
+            <div class="flex flex-wrap gap-2">
+              {service.tags.map((tag) => (
+                <span class="bg-muted text-muted-foreground rounded-full px-3 py-1 text-xs font-medium">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </Main>
+
+  <Footer />
+</Layout>
